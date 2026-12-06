@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create account | Nexa</title>
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-panel">
+      <a class="auth-brand" href="../index.html"><span class="auth-brand-mark">N</span>NEXA</a>
+      <div class="auth-form-wrap">
+        <h1>Create account.</h1>
+        <p>Join Nexa and start building your next project.</p>
+        <form id="signup-form">
+          <div class="auth-field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="auth-field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="auth-field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+          </div>
+          <div class="auth-field">
+            <label for="confirm-password">Confirm password</label>
+            <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+          </div>
+          <button class="auth-submit" type="submit">Create account</button>
+          <p class="auth-message" id="auth-message" role="status"></p>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="login.html">Sign in</a></p>
+      </div>
+    </section>
+    <aside class="auth-visual" aria-label="Nexa">
+      <div class="auth-quote"><span>Start with purpose</span><h2>Ideas deserve a clear path.</h2><p>Create an account to keep your project plans and conversations moving.</p></div>
+    </aside>
+  </main>
+  <script>
+    document.getElementById("signup-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = form.querySelector("button");
+      const message = document.getElementById("auth-message");
+      if (form.password.value !== form.confirmPassword.value) {
+        message.textContent = "Passwords do not match.";
+        return;
+      }
+      button.disabled = true;
+      message.textContent = "";
+
+      try {
+        const response = await fetch("/api/auth/signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: form.name.value.trim(),
+            email: form.email.value.trim(),
+            password: form.password.value
+          })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Unable to create account.");
+        window.location.href = "login.html";
+      } catch (error) {
+        message.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

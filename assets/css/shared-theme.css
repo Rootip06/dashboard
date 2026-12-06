@@ -1,0 +1,87 @@
+:root {
+  --ink: #101312;
+  --navy: #101312;
+  --paper: #f1eee7;
+  --white: #f1eee7;
+  --muted: #aeb6ad;
+  --line: rgba(241, 238, 231, 0.13);
+  --lime: #b7d77a;
+  --coral: #f15b40;
+  --accent: #f15b40;
+  --bg: #101312;
+  --card: #171c19;
+  --panel: #171c19;
+  --glass: rgba(241, 238, 231, 0.05);
+  --txt-clr: #f1eee7;
+}
+
+html,
+body {
+  background-color: #101312 !important;
+  background-image:
+    linear-gradient(rgba(241, 238, 231, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(241, 238, 231, 0.035) 1px, transparent 1px) !important;
+  background-size: 48px 48px !important;
+  color: #f1eee7;
+}
+
+.hero,
+.services,
+.work,
+.process,
+.cta-section,
+footer,
+.app-header,
+.grid-main {
+  background-color: #101312 !important;
+  color: #f1eee7;
+}
+
+.service-card,
+.featured,
+.process-steps,
+.cta-panel,
+.phone {
+  background-color: #171c19 !important;
+  color: #f1eee7;
+}
+
+.brand span,
+em,
+.brand-panel-logo span {
+  color: #f15b40 !important;
+}
+
+.brand-mark,
+.nav-cta i,
+.back-link i {
+  color: #101312;
+}
+
+form {
+  background: #171c19 !important;
+  border: 1px solid rgba(183, 215, 122, 0.28) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.38) !important;
+}
+
+form h1 {
+  color: #b7d77a !important;
+}
+
+form .name input {
+  background: #101312 !important;
+  border-color: #b7d77a !important;
+  color: #f1eee7 !important;
+}
+
+form button {
+  background: #b7d77a !important;
+  color: #101312 !important;
+}
+
+form button:hover,
+form button:active {
+  background: #f15b40 !important;
+  color: #fff !important;
+  box-shadow: 0 0 16px rgba(241, 91, 64, 0.35) !important;
+}

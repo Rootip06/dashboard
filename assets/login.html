@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Nexa</title>
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-panel">
+      <a class="auth-brand" href="../index.html"><span class="auth-brand-mark">N</span>NEXA</a>
+      <div class="auth-form-wrap">
+        <h1>Welcome back.</h1>
+        <p>Sign in to continue to your Nexa workspace.</p>
+        <form id="login-form">
+          <div class="auth-field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="auth-field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required>
+          </div>
+          <div class="auth-options">
+            <label><input type="checkbox" name="remember"> Remember me</label>
+          </div>
+          <button class="auth-submit" type="submit">Sign in</button>
+          <p class="auth-message" id="auth-message" role="status"></p>
+        </form>
+        <p class="auth-switch">New to Nexa? <a href="sign.html">Create an account</a></p>
+      </div>
+    </section>
+    <aside class="auth-visual" aria-label="Nexa">
+      <div class="auth-quote"><span>Built for progress</span><h2>Turn clarity into growth.</h2><p>Strategy, brand, and digital experiences that move ambitious businesses forward.</p></div>
+    </aside>
+  </main>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = form.querySelector("button");
+      const message = document.getElementById("auth-message");
+      button.disabled = true;
+      message.textContent = "";
+
+      try {
+        const response = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: form.email.value.trim(),
+            password: form.password.value
+          })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Unable to sign in.");
+        window.location.href = "../index.html";
+      } catch (error) {
+        message.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

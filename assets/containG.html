@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/contain.css">
+    <link rel="stylesheet" href="css/contain.pc.css" media="screen and (min-width:900px)">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/shared-theme.css">
+    <title>Game Container</title>
+</head>
+<body>
+    <header class="app-header">
+        <div class="left">
+            <div class="logo">For You</div>
+            <nav class="tabs">
+                <button class="tab active">For You</button>
+                <button class="tab">Deals</button>
+                <button class="tab">My Sets</button>
+            </nav>
+        </div>
+        <div class="right">
+            <button id="add-game" class="btn ghost"><i class="fa-solid fa-plus"></i> Add Game</button>
+        </div>
+    </header>
+
+    <main class="grid-main">
+        <section class="hero">
+            <div class="hero-scroll" id="hero-scroll">
+                <!-- large hero posters rendered by JS -->
+            </div>
+        </section>
+
+        <section class="row" data-key="forYou">
+            <div class="row-header"><h3>For You</h3><a class="see-all">SEE ALL</a></div>
+            <div class="row-wrapper">
+                <button class="nav-arrow left" data-target="row-forYou" aria-label="Scroll left"><i class="fa-solid fa-chevron-left"></i></button>
+                <div class="row-track" id="row-forYou" tabindex="0" aria-label="For You games"></div>
+                <button class="nav-arrow right" data-target="row-forYou" aria-label="Scroll right"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <section class="row" data-key="deals">
+            <div class="row-header"><h3>Deals</h3><a class="see-all">SEE ALL</a></div>
+            <div class="row-wrapper">
+                <button class="nav-arrow left" data-target="row-deals" aria-label="Scroll left"><i class="fa-solid fa-chevron-left"></i></button>
+                <div class="row-track" id="row-deals" tabindex="0" aria-label="Deals games"></div>
+                <button class="nav-arrow right" data-target="row-deals" aria-label="Scroll right"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <section class="row" data-key="favorites">
+            <div class="row-header"><h3>Award Season Favorites</h3><a class="see-all">SEE ALL</a></div>
+            <div class="row-wrapper">
+                <button class="nav-arrow left" data-target="row-favorites" aria-label="Scroll left"><i class="fa-solid fa-chevron-left"></i></button>
+                <div class="row-track" id="row-favorites" tabindex="0" aria-label="Award Season Favorites"></div>
+                <button class="nav-arrow right" data-target="row-favorites" aria-label="Scroll right"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </section>
+    </main>
+
+    <div id="add-modal" class="modal hidden">
+        <div class="modal-card">
+            <h4>Add Game</h4>
+            <label>Title<input id="add-title" /></label>
+            <label>Section<select id="add-section"><option value="forYou">For You</option><option value="deals">Deals</option><option value="favorites">Award Season Favorites</option></select></label>
+            <label>Preview URL (optional)<input id="add-src" placeholder="/path/to/game.html"/></label>
+            <label>Poster URL (optional)<input id="add-poster" placeholder="/image/poster.jpg"/></label>
+            <div class="modal-actions"><button id="add-save" class="btn">Save</button><button id="add-cancel" class="btn ghost">Cancel</button></div>
+        </div>
+    </div>
+
+    <footer class="grid-footer">Preview: Add your HTML5 games and they will appear in rows.</footer>
+
+    <script src="script/contain.js"></script>
+</body>
+</html>

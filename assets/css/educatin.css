@@ -1,0 +1,361 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap");
+:root {
+  --ink: #101312;
+  --paper: #f1eee7;
+  --muted: #aeb6ad;
+  --coral: #f15b40;
+  --lime: #b7d77a;
+  --line: rgba(241, 238, 231, 0.13);
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--ink);
+  background-image:
+    linear-gradient(rgba(241, 238, 231, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(241, 238, 231, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: var(--paper);
+  font-family: "Manrope", sans-serif;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.page-shell {
+  width: min(1280px, calc(100% - 8rem));
+  margin: 0 auto;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 2.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.brand span,
+em {
+  color: var(--coral);
+  font-style: normal;
+}
+.topbar nav {
+  display: flex;
+  gap: 2.4rem;
+}
+.topbar nav a,
+.back-link {
+  color: var(--muted);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.topbar nav a:hover,
+.topbar nav a.active,
+.back-link:hover {
+  color: var(--paper);
+}
+.back-link i {
+  color: var(--lime);
+  margin-left: 0.5rem;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  align-items: end;
+  gap: 8rem;
+  padding: 10rem 0 8rem;
+}
+.eyebrow,
+.section-heading span,
+.label {
+  color: var(--lime);
+  font:
+    1.2rem "DM Mono",
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.eyebrow span {
+  display: inline-block;
+  width: 3.5rem;
+  height: 1px;
+  margin-right: 1rem;
+  vertical-align: middle;
+  background: var(--lime);
+}
+.hero h1 {
+  margin: 2rem 0 0;
+  font-size: clamp(4.5rem, 8vw, 9rem);
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+}
+.hero-copy {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.6rem;
+  line-height: 1.8;
+}
+.journey,
+.study-grid,
+.creative-note {
+  padding: 4rem 0 10rem;
+  border-top: 1px solid var(--line);
+}
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 2rem;
+  margin-bottom: 5rem;
+}
+.section-heading h2 {
+  margin: 0;
+  font-size: 2.8rem;
+  letter-spacing: -0.03em;
+}
+.timeline {
+  max-width: 980px;
+  margin-left: 8rem;
+}
+.milestone {
+  display: grid;
+  grid-template-columns: 110px 30px 1fr;
+  gap: 2.5rem;
+  min-height: 170px;
+}
+.milestone-date {
+  padding-top: 0.3rem;
+  color: var(--muted);
+  font:
+    1.2rem "DM Mono",
+    monospace;
+  text-transform: uppercase;
+}
+.milestone-marker {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  margin-top: 0.4rem;
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+}
+.milestone-marker:after {
+  position: absolute;
+  top: 12px;
+  left: 4px;
+  width: 2px;
+  height: 155px;
+  background: var(--line);
+  content: "";
+}
+.milestone.current .milestone-marker {
+  border-color: var(--coral);
+  background: var(--coral);
+  box-shadow: 0 0 0 5px rgba(241, 91, 64, 0.15);
+}
+.milestone-body {
+  padding-bottom: 4rem;
+}
+.milestone-body h3 {
+  margin: 1rem 0 0.8rem;
+  font-size: 2.5rem;
+}
+.milestone-body > p:not(.label) {
+  max-width: 570px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.4rem;
+  line-height: 1.8;
+}
+.tags {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1.8rem;
+}
+.tags span,
+.focus-list b {
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(183, 215, 122, 0.35);
+  color: var(--lime);
+  font:
+    1.1rem "DM Mono",
+    monospace;
+}
+.study-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8rem;
+  align-items: start;
+}
+.study-copy h2 {
+  margin: 2rem 0 1.5rem;
+  font-size: 4.5rem;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+.study-copy > p:not(.eyebrow) {
+  max-width: 390px;
+  color: var(--muted);
+  font-size: 1.5rem;
+  line-height: 1.8;
+}
+.outline-link {
+  display: inline-flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--coral);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.outline-link i {
+  color: var(--coral);
+}
+.focus-list {
+  border-top: 1px solid var(--line);
+}
+.focus-list div {
+  display: grid;
+  grid-template-columns: 35px 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.focus-list strong {
+  color: var(--coral);
+  font:
+    1.1rem "DM Mono",
+    monospace;
+}
+.focus-list span {
+  font-size: 1.5rem;
+}
+.creative-note {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 8rem;
+  align-items: center;
+}
+.creative-note h2 {
+  margin: 2rem 0 1.5rem;
+  font-size: 4rem;
+  letter-spacing: -0.05em;
+}
+.creative-note p:not(.eyebrow) {
+  max-width: 580px;
+  color: var(--muted);
+  font-size: 1.5rem;
+  line-height: 1.8;
+}
+.creative-note figure {
+  margin: 0;
+}
+.creative-note img {
+  display: block;
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  filter: saturate(0.8);
+}
+.creative-note figcaption {
+  margin-top: 1rem;
+  color: var(--muted);
+  font:
+    1.1rem "DM Mono",
+    monospace;
+}
+@media (max-width: 900px) {
+  .page-shell {
+    width: min(100% - 4rem, 720px);
+  }
+  .topbar {
+    flex-wrap: wrap;
+  }
+  .topbar nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 7rem 0 6rem;
+  }
+  .timeline {
+    margin-left: 0;
+  }
+  .study-grid,
+  .creative-note {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  .creative-note figure {
+    max-width: 520px;
+  }
+  .milestone {
+    grid-template-columns: 80px 30px 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .page-shell {
+    width: calc(100% - 3rem);
+  }
+  .topbar {
+    gap: 1.5rem;
+  }
+  .topbar nav {
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding-bottom: 0.5rem;
+  }
+  .topbar nav a {
+    white-space: nowrap;
+    font-size: 1.1rem;
+  }
+  .back-link {
+    font-size: 1.1rem;
+  }
+  .hero h1 {
+    font-size: 4.8rem;
+  }
+  .milestone {
+    grid-template-columns: 1fr 20px 1fr;
+    gap: 1rem;
+  }
+  .milestone-date {
+    grid-column: 1;
+  }
+  .milestone-marker {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .milestone-body {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .section-heading {
+    gap: 1rem;
+  }
+  .section-heading h2 {
+    font-size: 2.4rem;
+  }
+  .study-copy h2,
+  .creative-note h2 {
+    font-size: 3.6rem;
+  }
+}
